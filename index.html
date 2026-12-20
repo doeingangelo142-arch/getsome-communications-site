@@ -3,39 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GetSome Communications | Missed-Call Response for Businesses</title>
-  <meta name="description" content="GetSome Communications helps businesses respond to missed calls and capture more customer inquiries. Contact us for service details and pricing.">
+  <meta name="theme-color" content="#101b33">
+  <title>GetSome Communications | Never Leave a Missed Call Unanswered</title>
+  <meta name="description" content="GetSome Communications helps local businesses follow up with missed callers, capture inquiries, and keep more potential jobs moving. Call or request a setup consultation.">
   <style>
-    :root{--navy:#101b33;--blue:#315efb;--ink:#172033;--muted:#5b6578;--bg:#f5f7fb;--line:#e2e7f0}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
-    a{color:var(--blue)} .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-    header{background:var(--navy);color:white;padding:18px 0}
+    :root{--navy:#101b33;--navy2:#1b2d53;--blue:#315efb;--ink:#172033;--muted:#5b6578;--bg:#f5f7fb;--line:#e2e7f0;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+    a{color:var(--blue)}
+    a:focus-visible{outline:3px solid #f4b740;outline-offset:3px}
+    .wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+    header{background:var(--navy);color:#fff;padding:17px 0}
     nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .brand{font-size:20px;font-weight:800;letter-spacing:.2px;color:white;text-decoration:none}
-    nav .links{display:flex;gap:20px;flex-wrap:wrap}nav .links a{color:#e8edff;text-decoration:none;font-size:14px}
-    .hero{background:linear-gradient(135deg,#101b33,#243e79);color:white;padding:88px 0 82px}
-    .eyebrow{color:#b9caff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}
-    h1{font-size:clamp(38px,6vw,62px);line-height:1.08;max-width:760px;margin:15px 0 20px}
-    .hero p{font-size:19px;color:#e1e8ff;max-width:650px;margin:0 0 30px}
-    .btn{display:inline-block;background:#fff;color:var(--navy);padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:700}
-    section{padding:68px 0}.soft{background:var(--bg)}
-    h2{font-size:32px;line-height:1.2;margin:0 0 14px;color:var(--navy)}
-    .intro{color:var(--muted);max-width:720px;margin:0 0 28px}
+    .brand{font-size:20px;font-weight:800;letter-spacing:.2px;color:#fff;text-decoration:none}
+    nav .links{display:flex;gap:20px;flex-wrap:wrap}
+    nav .links a{color:#e8edff;text-decoration:none;font-size:14px;font-weight:600}
+    .hero{background:linear-gradient(125deg,var(--navy),#294b91);color:#fff;padding:88px 0 82px}
+    .eyebrow{color:#c4d2ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}
+    h1{font-size:clamp(38px,6vw,62px);line-height:1.08;max-width:790px;margin:15px 0 20px;letter-spacing:-1.5px}
+    .hero p{font-size:19px;color:#e1e8ff;max-width:690px;margin:0 0 30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;background:#fff;color:var(--navy);padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:800}
+    .btn.secondary{background:transparent;border:1px solid #aebfff;color:#fff}
+    section{padding:68px 0}
+    .soft{background:var(--bg)}
+    h2{font-size:clamp(27px,4vw,34px);line-height:1.2;margin:0 0 14px;color:var(--navy);letter-spacing:-.5px}
+    .intro{color:var(--muted);max-width:760px;margin:0 0 28px}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}
-    .card h3{margin:0 0 8px;color:var(--navy);font-size:19px}.card p{margin:0;color:var(--muted)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 5px 20px rgba(16,27,51,.04)}
+    .number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eaf0ff;color:var(--blue);font-weight:800;margin-bottom:14px}
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+    .card p{margin:0;color:var(--muted)}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .step b{display:block;color:var(--blue);font-size:13px;letter-spacing:1px;margin-bottom:8px}
-    .step h3{margin:0 0 7px}.step p{color:var(--muted);margin:0}
-    .contact{background:var(--navy);color:white;border-radius:18px;padding:36px}
-    .contact h2{color:white}.contact p{color:#dbe4ff}
-    .contact a{color:white;font-weight:700}
+    .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px}
+    .step b{display:block;color:var(--blue);font-size:12px;letter-spacing:1px;margin-bottom:8px}
+    .step h3{margin:0 0 7px;color:var(--navy)}
+    .step p{color:var(--muted);margin:0}
+    .price{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;max-width:760px}
+    .price strong{font-size:clamp(30px,5vw,42px);color:var(--navy);display:block;line-height:1.2;margin:8px 0}
+    .price p{color:var(--muted)}
+    .contact{background:var(--navy);color:#fff;border-radius:18px;padding:38px}
+    .contact h2{color:#fff}
+    .contact p{color:#dbe4ff}
+    .contact a{color:#fff;font-weight:700}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+    .contact-links{font-size:18px}
+    .contact-links p{margin:8px 0}
     footer{padding:28px 0;background:#0b1325;color:#cbd3e5;font-size:13px}
     footer a{color:#dce5ff;margin-right:16px}
-    .policy{padding:42px 0;border-top:1px solid var(--line)}.policy h2{font-size:25px}
-    .policy h3{font-size:17px;margin:22px 0 5px}.policy p,.policy li{color:var(--muted)}
-    @media(max-width:760px){.cards,.steps{grid-template-columns:1fr}.hero{padding:62px 0}.contact{padding:26px}}
+    .policy{padding:34px 0;border-top:1px solid var(--line)}
+    .policy h2{font-size:25px}
+    .policy h3{font-size:17px;margin:20px 0 5px;color:var(--navy)}
+    .policy p,.policy li{color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+    @media(max-width:760px){.cards,.steps,.contact-grid{grid-template-columns:1fr}.hero{padding:62px 0}.contact{padding:26px}nav .links{gap:13px}}
   </style>
 </head>
 <body>
@@ -44,7 +66,7 @@
     <nav aria-label="Main navigation">
       <a class="brand" href="#top">GetSome Communications</a>
       <div class="links">
-        <a href="#services">Services</a><a href="#how">How It Works</a><a href="#contact">Contact</a><a href="#policies">Policies</a>
+        <a href="#services">What We Do</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
       </div>
     </nav>
   </div>
@@ -53,93 +75,108 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Stay connected to your customers</div>
-      <h1>Every missed call could be a missed opportunity.</h1>
-      <p>GetSome Communications helps businesses respond to missed calls, capture customer inquiries, and keep potential jobs and appointments from slipping through the cracks.</p>
-      <a class="btn" href="#contact">Ask About Our Service</a>
+      <div class="eyebrow">Missed-call follow-up for busy businesses</div>
+      <h1>When you can't answer, make sure the customer isn't forgotten.</h1>
+      <p>GetSome Communications helps businesses follow up with people who call while the team is busy, capture the reason for the call, and make it easier to respond to the next opportunity.</p>
+      <div class="actions">
+        <a class="btn" href="tel:+14422241460">Call 442-224-1460</a>
+        <a class="btn secondary" href="mailto:getsomecomms@gmail.com?subject=Missed-call%20response%20service%20inquiry">Request a consultation</a>
+      </div>
     </div>
   </section>
 
   <section id="services">
     <div class="wrap">
-      <h2>Help customers reach you</h2>
-      <p class="intro">When your team is busy serving customers, driving, or working in the field, it can be difficult to answer every call. We help create a more reliable way to follow up with people who try to reach your business.</p>
+      <h2>Turn missed calls into follow-up opportunities</h2>
+      <p class="intro">A missed call can mean a customer moves on to the next business. We help put a clear response process in place, based on your business, phone setup, and the way you want inquiries handled.</p>
       <div class="cards">
-        <article class="card"><h3>Missed-call response</h3><p>Set up a process to respond when your business cannot answer an incoming call.</p></article>
-        <article class="card"><h3>Lead capture</h3><p>Collect basic customer inquiry details so your team has information to follow up.</p></article>
-        <article class="card"><h3>Follow-up support</h3><p>Help your business keep track of new inquiries and respond more consistently.</p></article>
+        <article class="card"><span class="number">01</span><h3>Missed-call response</h3><p>Set up an agreed follow-up for callers when your business cannot answer, subject to the phone system and configuration.</p></article>
+        <article class="card"><span class="number">02</span><h3>Inquiry capture</h3><p>Gather useful details, such as the caller's name and what they need, so your team has a clearer starting point for follow-up.</p></article>
+        <article class="card"><span class="number">03</span><h3>Better follow-through</h3><p>Give your team a more consistent way to review new inquiries and decide who should respond next.</p></article>
       </div>
     </div>
   </section>
 
   <section class="soft" id="how">
     <div class="wrap">
-      <h2>How it works</h2>
-      <p class="intro">A straightforward setup designed around the way your business handles calls.</p>
+      <h2>Simple process. Clear expectations.</h2>
+      <p class="intro">We agree on what should happen before anything goes live. No surprise features or undisclosed charges.</p>
       <div class="steps">
-        <div class="step"><b>STEP 1</b><h3>Talk with us</h3><p>Tell us about your business, the calls you receive, and how you want inquiries handled.</p></div>
-        <div class="step"><b>STEP 2</b><h3>Agree on a setup</h3><p>We discuss the service, coverage, pricing, and any details before service begins.</p></div>
-        <div class="step"><b>STEP 3</b><h3>Start responding</h3><p>Once setup is complete, your agreed missed-call response process can help you follow up with potential customers.</p></div>
+        <div class="step"><b>STEP 1</b><h3>Tell us about your calls</h3><p>We learn about your business, the calls you receive, and how you want missed callers handled.</p></div>
+        <div class="step"><b>STEP 2</b><h3>Review your setup</h3><p>We explain the proposed workflow, what's included, any limitations, and all applicable charges in writing.</p></div>
+        <div class="step"><b>STEP 3</b><h3>Approve and launch</h3><p>After you approve the scope and terms, we configure and test the agreed process before it is put into use.</p></div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="pricing">
     <div class="wrap">
-      <h2>Simple, one-time setup pricing</h2>
-      <p class="intro">The current setup price is $1,000, paid once. Any separate phone, messaging, or usage charges will be explained before you agree to begin.</p>
+      <h2>Transparent setup pricing</h2>
+      <div class="price">
+        <span class="eyebrow">Current setup price</span>
+        <strong>$1,000 one-time setup</strong>
+        <p>This is the setup fee currently quoted for the service. Any recurring service fee or separate phone, messaging, or usage charges will be explained in writing before you agree or pay. Your exact features and service scope are confirmed before work begins.</p>
+        <a class="btn" style="background:var(--navy);color:#fff" href="mailto:getsomecomms@gmail.com?subject=Setup%20pricing%20and%20service%20details">Ask about setup</a>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="contact" id="contact">
-        <h2>Let’s talk about your calls.</h2>
-        <p>Contact GetSome Communications to ask questions, discuss service availability, or request pricing. We will explain the service and any applicable fees before you agree to begin.</p>
-        <p>Email: <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a><br>
-        Phone: <a href="tel:+14056434844">405-643-4844</a></p>
+        <div class="contact-grid">
+          <div>
+            <h2>Let's make every inquiry count.</h2>
+            <p>Tell us what kind of business you run and what happens when you miss a call. We'll discuss whether our service is a fit and explain the next steps.</p>
+          </div>
+          <div class="contact-links">
+            <p>Business line: <a href="tel:+14422241460">442-224-1460</a></p>
+            <p>Email: <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a></p>
+            <p><a class="btn" style="margin-top:12px" href="mailto:getsomecomms@gmail.com?subject=GetSome%20Communications%20inquiry">Contact us by email</a></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="soft" id="policies">
     <div class="wrap">
-      <h2>Customer information and policies</h2>
+      <h2>Customer policies</h2>
       <div class="policy" id="privacy">
         <h2>Privacy Policy</h2>
-        <p><strong>Effective date:</strong> December 18, 2026</p>
-        <p>GetSome Communications (“we,” “us,” or “our”) respects your privacy. This policy describes the information that may be handled when you contact us or use our services.</p>
-        <h3>Information you provide</h3>
-        <p>We may receive contact details and information you choose to provide, such as your name, business name, email address, phone number, and the details of your service inquiry.</p>
-        <h3>How information is used</h3>
-        <p>We use information to respond to inquiries, discuss and provide requested services, communicate about customer accounts, and maintain business records.</p>
-        <h3>Service communications</h3>
-        <p>If you contact us by phone, email, or text, we may use the contact information you provide to respond to your request and communicate about the service. Message and data rates may apply to text messages. You can ask us to stop non-essential text communications at any time.</p>
-        <h3>Sharing and security</h3>
-        <p>We do not sell personal information. We may share information with service providers when reasonably necessary to operate our business or provide the service, or when required by law. We use reasonable measures to protect information, but no method of transmission or storage is completely secure.</p>
-        <h3>Retention and your choices</h3>
-        <p>We retain information as reasonably needed for business, legal, and service purposes. To ask about information you have provided or request its correction or deletion, contact <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a>.</p>
-        <h3>Contact</h3>
-        <p>Privacy questions: <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a>.</p>
+        <p><strong>Effective date:</strong> December 19, 2026</p>
+        <p>GetSome Communications ("we," "us," or "our") respects your privacy. This policy explains how we may handle information when you contact us or use our business communication services.</p>
+        <h3>Information we may collect</h3>
+        <p>We may receive information you provide, including your name, business name, email address, phone number, and details about your inquiry. If you become a customer, information needed to configure and provide the agreed service may also be handled. Depending on the service configuration, this may include call-related details and information a caller provides in a response to a business.</p>
+        <h3>How we use information</h3>
+        <p>We use information to respond to inquiries, assess and provide requested services, configure and support customer accounts, communicate about service matters, maintain business records, and meet legal obligations.</p>
+        <h3>Calls and messages</h3>
+        <p>Where a customer has requested and approved a call or messaging workflow, relevant contact and inquiry information may be processed to carry out that workflow. Customers are responsible for ensuring that their use of phone numbers, calls, and messages complies with applicable law and that they have obtained any required permissions or consents.</p>
+        <h3>Sharing</h3>
+        <p>We do not sell personal information. We may use service providers to support communications, hosting, payment processing, and business operations. Information may be shared with those providers only as reasonably necessary to provide the service, or where disclosure is required by law.</p>
+        <h3>Security and retention</h3>
+        <p>We use reasonable safeguards appropriate to the information we handle. No method of electronic storage or transmission is completely secure. We retain information for as long as reasonably needed for service, business, accounting, and legal purposes.</p>
+        <h3>Your requests and contact</h3>
+        <p>You may contact us to ask about personal information you have provided or request its correction or deletion, subject to applicable legal and recordkeeping requirements. Email <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a> or call <a href="tel:+14422241460">442-224-1460</a>.</p>
       </div>
 
       <div class="policy" id="terms">
         <h2>Terms of Service</h2>
-        <p><strong>Effective date:</strong> December 18, 2026</p>
-        <h3>Service description</h3>
-        <p>GetSome Communications provides business communication support intended to help customers respond to missed calls and manage incoming inquiries. The exact features, coverage, setup, and service levels are agreed with each customer before service begins.</p>
+        <p><strong>Effective date:</strong> December 19, 2026</p>
+        <h3>Service scope</h3>
+        <p>GetSome Communications provides business communication support intended to help customers respond to missed calls and manage incoming inquiries. The specific features, configuration, coverage, support, and service levels are defined in a written proposal, order confirmation, or service agreement accepted by the customer before work begins.</p>
         <h3>Pricing and payment</h3>
-        <p>The current setup price is a one-time payment of $1,000. Any separate phone, messaging, or usage charges, if applicable, will be disclosed before the customer agrees to begin. Payment is collected only after the customer has reviewed and agreed to the applicable terms.</p>
+        <p>The current setup price quoted on this website is a one-time fee of $1,000. Any recurring service fees or separate phone, messaging, or usage charges will be disclosed in writing before the customer agrees to proceed. Payment is due only according to the accepted proposal, order confirmation, or service agreement.</p>
         <h3>Customer responsibilities</h3>
-        <p>Customers are responsible for providing accurate business information, deciding how inquiries should be handled, and ensuring they have the rights and permissions needed for any phone numbers, messages, and customer information used with the service.</p>
-        <h3>Availability</h3>
-        <p>We will explain the agreed service coverage and any limitations during setup. We do not guarantee that every call, lead, or customer inquiry will be captured or converted into a sale.</p>
-        <h3>Changes and termination</h3>
-        <p>Service changes, cancellation procedures, and any applicable refund terms will be stated in the customer’s service agreement or order confirmation. Contact us before making a payment if you need clarification.</p>
+        <p>Customers must provide accurate business and configuration information, review and approve their call and message workflows, maintain control of their phone accounts and numbers, and obtain any permissions or consents required for their communications. Customers are responsible for complying with applicable laws governing calls, texts, privacy, and customer data.</p>
+        <h3>Service limitations</h3>
+        <p>Service performance may depend on third-party carriers, phone systems, internet connectivity, and customer configuration. We do not guarantee that every call, message, lead, or inquiry will be captured, delivered, or converted into a sale. Any specific availability or support commitments must be stated in the accepted service agreement.</p>
+        <h3>Changes, cancellation, and refunds</h3>
+        <p>Any cancellation process, refund terms, and treatment of work already performed will be stated in the written proposal or service agreement before payment. Please ask us to clarify these terms before purchasing if anything is unclear.</p>
         <h3>Contact</h3>
-        <p>Questions about these terms: <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a> or 405-643-4844.</p>
+        <p>Questions about these terms: <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a> or <a href="tel:+14422241460">442-224-1460</a>.</p>
       </div>
-      <p><strong>Important:</strong> These are starter policy drafts, not legal advice. Review them and make sure they accurately match your actual service, data practices, cancellation rules, and billing before publishing or submitting the site to Stripe.</p>
+      <p class="small">These website policies provide general information and do not replace a signed service agreement or legal advice. The actual service configuration and data practices must match the descriptions above; have the policies reviewed for your operations and applicable law.</p>
     </div>
   </section>
 </main>
@@ -147,7 +184,7 @@
 <footer>
   <div class="wrap">
     <strong>GetSome Communications</strong><br>
-    getSomecomms@gmail.com · 405-643-4844<br><br>
+    <a href="mailto:getsomecomms@gmail.com">getsomecomms@gmail.com</a> · <a href="tel:+14422241460">442-224-1460</a><br><br>
     <a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a>
     <span>© 2026 GetSome Communications. All rights reserved.</span>
   </div>
