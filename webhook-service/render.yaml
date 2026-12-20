@@ -2,7 +2,7 @@ services:
   - type: web
     name: getsome-quo-callbacks
     runtime: node
-    plan: starter
+    plan: free
     rootDir: webhook-service
     buildCommand: npm install
     startCommand: npm start
