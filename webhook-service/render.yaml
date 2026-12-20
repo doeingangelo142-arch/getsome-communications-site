@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: getsome-quo-callbacks
+    runtime: node
+    plan: starter
+    rootDir: webhook-service
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: QUO_API_KEY
+        sync: false
+      - key: SETUP_TOKEN
+        generateValue: true
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: QUO_PHONE_NUMBER_ID
+        value: PNem3A7Aui
+      - key: QUO_WEBHOOK_SECRET
+        sync: false
