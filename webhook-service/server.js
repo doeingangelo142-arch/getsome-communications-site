@@ -28,8 +28,7 @@ function verifyStandardWebhook(raw, headers) {
   const ts = Number(timestamp);
   if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300) return false;
   const secret = WEBHOOK_SECRET.replace(/^whsec_/, "");
-  let key;
-  try { key = Buffer.from(secret, "base64"); } catch { return false; }
+  const key = Buffer.from(secret, "base64");
   const signed = Buffer.concat([Buffer.from(`${id}.${timestamp}.`), raw]);
   const digest = crypto.createHmac("sha256", key).update(signed).digest("base64");
   return signature.split(" ").some(part => {
@@ -63,14 +62,26 @@ function shouldCreateSummaryTask(resource) {
   ].join(" ").toLowerCase();
   return /callback|call back|follow.?up|contact (me|them|customer)|interested|quote|pricing|price|new customer|lead|sales|service inquiry/.test(text);
 }
-async function createTask({ title, description, activityId }) {
+async function alreadyHandled(eventId) {
+  if (!eventId) return false;
+  if (seen.has(eventId)) return true;
+  // Also check recent Quo tasks so webhook retries after a Render restart do not normally duplicate work.
+  const result = await quoRequest("/v1/tasks?maxResults=100");
+  const tasks = Array.isArray(result?.data) ? result.data : [];
+  const found = tasks.some(task => String(task?.description || "").includes(`Quo event: ${eventId}`));
+  if (found) seen.set(eventId, Date.now());
+  return found;
+}
+async function createTask({ title, description, activityId, eventId }) {
   if (!API_KEY) throw new Error("QUO_API_KEY is not configured");
+  if (await alreadyHandled(eventId)) return { duplicate: true };
   const body = { title, description, activityId };
-  return quoRequest("/v1/tasks", { method: "POST", body: JSON.stringify(body) });
+  const result = await quoRequest("/v1/tasks", { method: "POST", body: JSON.stringify(body) });
+  if (eventId) seen.set(eventId, Date.now());
+  return result;
 }
 async function handleEvent(payload) {
   const eventId = payload?.id;
-  if (eventId && seen.has(eventId)) return { duplicate: true };
   const type = payload?.type || "";
   const resource = eventResource(payload);
   const callId = resource.callId || resource.id;
@@ -80,20 +91,20 @@ async function handleEvent(payload) {
     const result = await createTask({
       title: "Follow up with inbound caller",
       description: `Inbound call flagged for follow-up.\n\nSummary:\n${summary}\n\nNext steps:\n${nextSteps}\n\nQuo event: ${eventId || "unknown"}`,
-      activityId: callId
+      activityId: callId,
+      eventId
     });
-    if (eventId) seen.set(eventId, Date.now());
-    return { taskCreated: true, taskId: result?.data?.taskId || result?.taskId || null };
+    return { taskCreated: !result?.duplicate, duplicate: Boolean(result?.duplicate), taskId: result?.data?.taskId || result?.taskId || null };
   }
   if (type === "call.missed" && callId) {
     const caller = resource.from || resource.callerNumber || resource.externalNumber || "Caller number not provided";
     const result = await createTask({
       title: "Return missed customer call",
       description: `A call to GetSome Communications was missed. Caller: ${caller}. Review the Quo call and return the call if appropriate.\n\nQuo event: ${eventId || "unknown"}`,
-      activityId: callId
+      activityId: callId,
+      eventId
     });
-    if (eventId) seen.set(eventId, Date.now());
-    return { taskCreated: true, taskId: result?.data?.taskId || result?.taskId || null };
+    return { taskCreated: !result?.duplicate, duplicate: Boolean(result?.duplicate), taskId: result?.data?.taskId || result?.taskId || null };
   }
   if (eventId) seen.set(eventId, Date.now());
   return { ignored: true, eventType: type };
